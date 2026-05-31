@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schema → LLM Prompt</title>
+    <meta name="description" content="JSON Schema → LLM-ready prompt fragment + output validator. Paste a schema, copy a prompt fragment for structured output, paste back the model's response to verify conformance. From Thoughtworks Tech Radar Vol 34 Adopt." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Schema <span class="arrow">→</span> LLM Prompt</h1>
+      <p class="subtitle">
+        <strong>Structured output from LLMs</strong> is in the Adopt ring of the <a href="https://www.thoughtworks.com/radar" target="_blank" rel="noopener">Thoughtworks Technology Radar Vol 34</a>. The pattern: give the model a JSON Schema, get back JSON that conforms. This tool generates the prompt fragment your model needs, plus a validator for what comes back.
+      </p>
+    </header>
+
+    <main>
+      <section class="panel-row">
+        <div class="panel io-panel">
+          <h2>JSON Schema input</h2>
+          <textarea id="schemaIn" spellcheck="false"></textarea>
+          <div id="schemaError" class="schema-error" hidden></div>
+        </div>
+        <div class="panel io-panel">
+          <h2>LLM prompt fragment</h2>
+          <pre id="promptOut" class="prompt-out"></pre>
+          <button id="copyPromptBtn" class="copy">Copy prompt</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Example output (synthesised from schema)</h2>
+        <pre id="exampleOut" class="example-out"></pre>
+      </section>
+
+      <section class="panel-row">
+        <div class="panel io-panel">
+          <h2>Paste LLM response</h2>
+          <textarea id="outputIn" spellcheck="false"></textarea>
+        </div>
+        <div class="panel io-panel">
+          <h2>Validation</h2>
+          <div id="validResult" class="valid-result"></div>
+        </div>
+      </section>
+
+      <section class="panel presets-panel">
+        <h2>Try a real-world schema</h2>
+        <div class="presets">
+          <button class="preset" data-preset="sentiment">Sentiment + confidence</button>
+          <button class="preset" data-preset="address">Parse address</button>
+          <button class="preset" data-preset="meeting">Meeting summary</button>
+          <button class="preset" data-preset="entities">Entity extraction</button>
+          <button class="preset" data-preset="product">Product extraction</button>
+        </div>
+      </section>
+
+      <section class="panel notes-panel">
+        <h2>Why this pattern</h2>
+        <ul>
+          <li><strong>Schema → prompt</strong>: the field descriptions, types, and constraints become the natural-language instructions the LLM consumes. Libraries like Instructor / Pydantic AI / Outlines do this internally; here it's visible so you can paste it into raw <code>response_format: json_object</code> calls.</li>
+          <li><strong>Output → validation</strong>: even with structured output, an LLM can hallucinate fields, mis-type values, or break enum constraints. A schema validator at the boundary turns that into a typed error you can handle.</li>
+          <li><strong>The validator implements a subset</strong>: <code>type</code>, <code>properties</code>, <code>required</code>, <code>items</code>, <code>enum</code>, <code>const</code>, <code>minimum/maximum</code>, <code>minLength/maxLength</code>, <code>pattern</code>, <code>minItems/maxItems</code>. Covers the constructs LLM workflows actually use.</li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>
+          Prompt generator in <code>prompt.js</code>, validator in <code>validate.js</code> (33 tests, <code>node --test</code>). UI glue in <code>app.js</code>. No build step, no dependencies, no LLM API calls — the tool generates and validates strings.
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

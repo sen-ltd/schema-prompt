@@ -1,0 +1,12 @@
+{
+  "name": "schema-prompt",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "JSON Schema → LLM-ready prompt generator with an output validator. Paste a schema, get a prompt fragment for structured output, then paste back the LLM's response to verify it conforms. Vanilla JS.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}
