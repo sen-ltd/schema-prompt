@@ -61,3 +61,11 @@ LLM workflow が使う構文だけに絞っている:
 ## ライセンス
 
 MIT. See [LICENSE](./LICENSE).
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/schema-prompt/
+- 📝 記事: https://qiita.com/sen-ltd/items/410c54015a4722ce1a1a
+- 📝 dev.to: https://dev.to/sendotltd/try-the-tech-radar-3-json-schema-llm-prompt-visualised-1ekl
+<!-- /sen-publish:links -->
